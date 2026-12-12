@@ -2,7 +2,85 @@
 📋 LATIENDITAPOS - REGISTRO DE CAMBIOS (CHANGELOG)
 ═══════════════════════════════════════════════════════════════
 
-📌 VERSIÓN 1.0.1.3 (2026-08-23)
+
+📌 ACTUALIZACIÓN 2026-12-11  (sobre la versión 1.0.1.4)
+───────────────────────────────────────────────────────────────
+
+✅ NUEVO MÓDULO: PLANOGRAMAS (MAPA DE ANAQUELES)
+───────────────────────────────────────────────────────────────
+
+• Inventarios → "🗺️ Planogramas (mapa de anaqueles)"
+
+  Sirve para saber dónde va cada producto en el anaquel y qué falta
+  por reponer, sin depender de la memoria de quien acomoda.
+
+• Alta de muebles
+  - Anaquel, refrigerador, vitrina, mostrador o bodega
+  - Código, nombre, pasillo y cantidad de niveles
+
+• ESPACIOS DISTINTOS POR NIVEL
+  - Los productos no miden igual: un nivel de garrafones puede llevar
+    3 espacios y uno de chicles 12.
+  - El mueble mide lo mismo de ancho en todos sus niveles; lo que
+    cambia por nivel es en cuántos espacios se divide. Si un nivel
+    tiene 3 espacios, esos 3 productos abarcan todo el ancho.
+  - Las celdas se ajustan solas al tamaño de la ventana: con 3 espacios
+    salen anchas y con 20 salen angostas, siempre sin scroll horizontal.
+
+• Mapa visual
+  - Un renglón por nivel, el nivel más alto arriba (como se ve el anaquel)
+  - Cada celda muestra el producto, los frentes y el mínimo
+  - Espacio libre = "＋ libre"; clic para asignar producto
+  - Clic derecho para quitar del anaquel
+  - Tooltip con el nombre completo cuando la celda es angosta
+
+• Búsqueda de productos por código de barras o por nombre
+
+• LISTA DE REPOSICIÓN
+  - Panel derecho con lo que hay que bajar a piso
+  - Regla: si la existencia es menor que el mínimo del anaquel, aparece
+  - Muestra: ubicación (N/P), producto, hay, mínimo y cuánto falta
+  - El espacio por debajo del mínimo se marca en rojo en el mapa
+
+• Impresión
+  - "🖨️ Imprimir" imprime el plano del mueble con los nombres
+  - "📋 Lista de reposición" imprime hay/mínimo/falta por producto
+
+• Validaciones
+  - No se puede guardar un producto en una posición que no existe en
+    ese nivel (si el nivel tiene 3 espacios, no hay posición 4)
+  - Al encoger un nivel se borran los productos de las posiciones que
+    ya no existen
+
+• Tablas nuevas en la base de datos
+  - planograma_ubicaciones   el mueble
+  - planograma_niveles       cuántos espacios tiene cada nivel
+  - planograma_posiciones    qué producto va en cada nivel/posición
+  - Se crean solas al entrar al módulo; también vienen en crear_bd.sql
+
+───────────────────────────────────────────────────────────────
+MONITOR DEL SITIO (aplicación aparte)
+───────────────────────────────────────────────────────────────
+
+• Pestaña Mensajes: botones nuevos
+  - 🗑️ Eliminar         borra el mensaje seleccionado (con confirmación)
+  - 🧹 Borrar spam      borra los que detecte como spam
+    Detecta por dominio conocido, por texto basura (7 consonantes
+    seguidas) y por exceso de letras sin vocales. Respetó mensajes
+    reales enviados desde el correo del propio dueño.
+
+• Pestaña Descargas: ahora dice si la descarga SE COMPLETÓ
+  - "✔ completa", "✘ cortada" o "— sin dato" (las anteriores)
+  - Muestra también cuántos MB se enviaron
+
+───────────────────────────────────────────────────────────────
+NOTA
+───────────────────────────────────────────────────────────────
+
+El número de versión lo asigna el dueño al publicar. Esta entrada se
+deja con la fecha para no mover la versión desde aquí.
+
+📌 VERSIÓN 2.0.1.1 (2026-08-23)
 ───────────────────────────────────────────────────────────────
 ✅ NUEVAS FUNCIONALIDADES
 ───────────────────────────────────────────────────────────────
@@ -178,10 +256,12 @@ NUEVO: BASCULA POR PUERTO SERIAL (OPCIONAL)
    - Incluye boton de prueba que muestra la trama que manda la bascula.
    - Si no hay bascula configurada, el POS funciona igual que siempre.
 
-ORGANIZACION DE LA CONFIGURACION (de 13 pestanas a 10)
+ORGANIZACION DE LA CONFIGURACION (de 13 pestanas a 9)
    - Pestana "Negocio": junta Datos del Negocio + Apariencia.
    - Pestana "Dispositivos": junta Impresora + Etiquetas + Recibo +
      Bascula + Escaner.
+   - La pestana 'Sucursales' se retiro: el alta de sucursales ahora se
+     hace desde la Consola Matriz.
    - Se retiro de la interfaz la configuracion del escaner por puerto
      serial (nunca funciono; el escaner USB trabaja como teclado).
 
