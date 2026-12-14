@@ -3,7 +3,53 @@
 ═══════════════════════════════════════════════════════════════
 
 
-📌 ACTUALIZACIÓN 2026-12-11  (sobre la versión 1.0.1.4)
+📌 ACTUALIZACIÓN 2026-12-13  (sobre la versión 1.0.1.5)
+───────────────────────────────────────────────────────────────
+
+✅ COBRO EN DÓLARES: AHORA QUEDA REGISTRADO
+
+• Cada pago guarda su moneda, su tipo de cambio y el monto original
+  - Antes solo se guardaba el equivalente en pesos
+  - Ahora se sabe si el cliente pagó USD 100 a tasa 15.00
+
+• El ticket muestra el desglose
+  - Un solo método:  DÓLARES USD 100.00 x 15.00 = $1,500.00
+  - Pago mixto:      EFECTIVO $500.00 + DÓLARES USD 100.00 x 15.00 = $1,500.00
+  - Venta en pesos:  igual que siempre
+
+• El corte ya no mezcla dólares con pesos
+  - Antes los dólares se sumaban a total_efectivo EN PESOS y el cajón
+    nunca cuadraba
+  - Ahora el corte separa: efectivo en pesos por un lado y dólares
+    por otro, con su equivalente
+  - Se guardan total_divisas_usd y total_divisas_mxn en el turno
+
+• La estructura se ajusta SOLA al abrir el sistema
+  - No hay que correr ningún script SQL
+  - Al arrancar se crean las tablas y columnas que falten
+  - Es idempotente: no duplica nada si ya existe
+
+───────────────────────────────────────────────────────────────
+PREPARADO PARA OTRO PAÍS (todavía no se usa)
+───────────────────────────────────────────────────────────────
+
+• Catálogo de monedas (12 divisas con símbolo y decimales)
+• Configuración del país: empresa.pais, empresa.iva_tasa,
+  empresa.zona_horaria, empresa.factura_electronica
+• Historial de tipos de cambio
+
+  Por ahora el sistema opera solo en México (MXN). Estas piezas quedan
+  listas por si algún día se usa en otro país o se cobran divisas en
+  la frontera. No cambian nada en la operación actual.
+
+───────────────────────────────────────────────────────────────
+NOTA
+───────────────────────────────────────────────────────────────
+
+El número de versión lo asigna el dueño al publicar. Esta entrada se
+deja con la fecha para no mover la versión desde aquí.
+
+📌 ACTUALIZACIÓN 2026-12-11  (sobre la versión 2.0.1.1)
 ───────────────────────────────────────────────────────────────
 
 ✅ NUEVO MÓDULO: PLANOGRAMAS (MAPA DE ANAQUELES)
